@@ -18,6 +18,8 @@
 html,
 body {
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -361,6 +363,7 @@ button.principal:disabled {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
+  max-width: 100vw;
 }
 
 /* ---------------------------------------------------------------------
@@ -646,6 +649,7 @@ button.principal:disabled {
   padding: 1.8rem 2.2rem 3rem;
   max-width: 1440px;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
@@ -933,6 +937,7 @@ button.principal:disabled {
   padding: 1.25rem 1.35rem 1rem;
   background: var(--blanco);
   border: 1px solid var(--borde);
+  min-width: 0;
   border-radius: 12px;
   min-width: 0;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1335,6 +1340,7 @@ button.principal:disabled {
   position: relative;
   overflow-x: auto;
   scrollbar-width: thin;
+  max-width: 100%;
 }
 
 .riel-actividad::before {
@@ -1509,8 +1515,9 @@ button.principal:disabled {
 }
 
 @media (max-width: 560px) {
-  .lateral { padding: 0.9rem 0.8rem; gap: 0.6rem; }
+  .lateral { padding: 0.9rem 0.6rem; gap: 0.5rem; }
   .lateral-marca span { display: none; }
+  .lateral-marca strong { font-size: 0.85rem; }
   .lateral-nav {
     flex: 1 1 auto;
     justify-content: space-between;
@@ -1520,13 +1527,16 @@ button.principal:disabled {
   .lateral-nav a {
     flex-direction: column;
     gap: 0.2rem;
-    padding: 0.4rem 0.3rem;
-    font-size: 0.62rem;
+    padding: 0.35rem 0.2rem;
+    font-size: 0.58rem;
     white-space: nowrap;
   }
-  .lateral-nav a svg { width: 17px; height: 17px; }
-  .lateral-pie { gap: 0.5rem; }
+  .lateral-nav a svg { width: 16px; height: 16px; }
+  .lateral-pie { gap: 0.4rem; flex-shrink: 0; }
   .lateral-pie .usuario { padding: 0.35rem 0.5rem; }
+  .conexion { display: none; }
+  .boton-salir { padding: 0.5rem; }
+  .etiqueta-boton { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
