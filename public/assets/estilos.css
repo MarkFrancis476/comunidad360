@@ -364,6 +364,18 @@ button.principal:disabled {
   grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
   max-width: 100vw;
+  position: relative;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 248px;
+  background: var(--noche);
+  z-index: 0;
 }
 
 /* ---------------------------------------------------------------------
@@ -380,6 +392,7 @@ button.principal:disabled {
   background: var(--noche);
   color: rgba(236, 239, 245, 0.78);
   overflow-y: auto;
+  z-index: 1;
 }
 
 .lateral-marca {
@@ -1488,6 +1501,7 @@ button.principal:disabled {
 
 @media (max-width: 960px) {
   .app { grid-template-columns: 1fr; }
+  .app::before { display: none; }
   .lateral {
     position: static;
     height: auto;
