@@ -3,41 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrar a Comunidad 360</title>
+  <title>Iniciar sesión · Comunidad 360</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
-  <link rel="stylesheet" href="/assets/estilos.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/login.css">
 </head>
-<body class="pagina-login">
-  <main class="login">
-    <section class="portada" aria-hidden="true">
-      <div class="anillo anillo-sol"></div>
-      <div class="anillo anillo-magenta"></div>
-      <p class="cifra">360</p>
-    </section>
+<body class="acceso">
+  <main class="acceso-app">
 
-    <section class="panel">
-      <h1>Comunidad 360</h1>
-      <p class="intro">Entra para ver cómo se mueve la comunidad: quién participa, de qué se habla y a quién hay que cuidar.</p>
-
-      <form id="form-login" novalidate>
-        <label for="usuario">Usuario o correo</label>
-        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-
-        <label for="password">Contraseña</label>
-        <div class="campo-clave">
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
-          <button type="button" id="ver-clave" class="texto" aria-pressed="false">Mostrar</button>
+    <!-- ===== Lado oscuro: mismo lenguaje que la barra lateral del tablero ===== -->
+    <aside class="acceso-lado" aria-hidden="true">
+      <div class="acceso-marca">
+        <svg class="acceso-logo" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="15" class="acceso-pista"></circle>
+          <circle cx="20" cy="20" r="15" class="acceso-arco"></circle>
+          <circle cx="20" cy="20" r="4" class="acceso-centro"></circle>
+        </svg>
+        <div>
+          <strong>Comunidad 360</strong>
+          <span>Panel analítico</span>
         </div>
+      </div>
 
-        <p id="mensaje" class="mensaje" role="alert"></p>
+      <div class="acceso-mensaje">
+        <p class="acceso-eyebrow">Bases de Datos en la Nube · Unidad III</p>
+        <h2>Lo que pasa en la comunidad, medido y en vivo.</h2>
 
-        <button type="submit" id="entrar" class="principal">Entrar</button>
-      </form>
+        <ul class="acceso-modulos">
+          <li>
+            <span class="acceso-punto vivo"></span>
+            <div>
+              <strong>Eventos en vivo</strong>
+              <code>socket.io · interaccion:creada</code>
+            </div>
+          </li>
+          <li>
+            <span class="acceso-punto"></span>
+            <div>
+              <strong>Métricas históricas</strong>
+              <code>GET /api/historico/*</code>
+            </div>
+          </li>
+          <li>
+            <span class="acceso-punto ocre"></span>
+            <div>
+              <strong>Privacidad geográfica</strong>
+              <code>CHECK ck_privacidad</code>
+            </div>
+          </li>
+        </ul>
+      </div>
 
-      <p class="nota">Solo entran cuentas autorizadas. Si necesitas acceso, pídelo a quien administra la comunidad.</p>
+      <p class="acceso-pie">PostgreSQL · Aiven &nbsp;/&nbsp; Node.js &nbsp;/&nbsp; Render</p>
+    </aside>
+
+    <!-- ===== Lado claro: formulario ===== -->
+    <section class="acceso-contenido">
+      <div class="acceso-tarjeta">
+        <p class="acceso-ruta">Comunidad 360 <span>/</span> Acceso</p>
+        <h1>Iniciar sesión</h1>
+        <p class="acceso-intro">Entra con tu usuario o tu correo para ver el panel.</p>
+
+        <form id="form-login" novalidate>
+          <label for="usuario">Usuario o correo</label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido" required>
+
+          <label for="password">Contraseña</label>
+          <div class="acceso-clave">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" id="ver-clave" class="acceso-ver" aria-pressed="false">Mostrar</button>
+          </div>
+
+          <p id="mensaje" class="acceso-error" role="alert"></p>
+
+          <button type="submit" id="entrar" class="acceso-boton">Entrar</button>
+        </form>
+
+        <p class="acceso-nota">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
+          Solo entran cuentas autorizadas. La sesión dura dos horas.
+        </p>
+      </div>
     </section>
+
   </main>
   <script src="/assets/login.js"></script>
 </body>
